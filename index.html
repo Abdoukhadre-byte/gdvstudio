@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GDV Studio — Votre commerce, visible en 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0B0B0E;
+    --charcoal:#17161C;
+    --violet:#6D28D9;
+    --magenta:#DB2777;
+    --amber:#F59E0B;
+    --yellow:#FFC93C;
+    --cream:#F5F3EC;
+    --grey:#918FA0;
+    --line:rgba(245,243,236,0.12);
+    --grad:linear-gradient(90deg, var(--violet), var(--magenta), var(--amber));
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--black); color:var(--cream); font-family:'Inter', sans-serif; line-height:1.6; overflow-x:hidden;}
+  ::selection{background:var(--magenta); color:white;}
+  h1,h2,h3{font-family:'Space Grotesk', sans-serif; font-weight:700; line-height:1.08; letter-spacing:-0.02em;}
+  a{color:inherit; text-decoration:none;}
+  .mono{font-family:'IBM Plex Mono', monospace; letter-spacing:0.05em;}
+  .wrap{max-width:1160px; margin:0 auto; padding:0 28px;}
+  .grad-text{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .skip-link{position:absolute; left:-999px; top:0; background:var(--amber); color:var(--black); padding:10px 16px; z-index:300;}
+  .skip-link:focus{left:0;}
+
+  /* Header */
+  header{position:sticky; top:0; z-index:100; background:rgba(11,11,14,0.86); backdrop-filter:blur(12px); border-bottom:1px solid var(--line);}
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:16px 28px; gap:20px;}
+  .brand{display:flex; align-items:center; gap:10px; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:1.15rem;}
+  .brand svg{width:36px; height:36px; flex-shrink:0;}
+  .nav-links{display:flex; gap:28px; list-style:none; font-size:0.92rem;}
+  .nav-links a{color:var(--grey); transition:color .25s;}
+  .nav-links a:hover{color:var(--cream);}
+  .whatsapp-btn{
+    display:inline-flex; align-items:center; gap:8px;
+    background:#25D366; color:#0B0B0E; padding:10px 18px; border-radius:999px;
+    font-weight:700; font-size:0.86rem; white-space:nowrap;
+    transition:transform .25s, box-shadow .25s;
+  }
+  .whatsapp-btn:hover{transform:translateY(-2px); box-shadow:0 8px 24px rgba(37,211,102,0.3);}
+  .whatsapp-btn svg{flex-shrink:0;}
+  .nav-toggle{
+    display:none; background:none; border:1px solid var(--line); border-radius:8px;
+    width:42px; height:42px; align-items:center; justify-content:center; flex-shrink:0; cursor:pointer;
+  }
+  .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after{
+    content:""; display:block; width:20px; height:2px; background:var(--cream); position:relative; transition:transform .25s, opacity .25s;
+  }
+  .nav-toggle span::before{position:absolute; top:-6px;}
+  .nav-toggle span::after{position:absolute; top:6px;}
+  .nav-toggle.open span{background:transparent;}
+  .nav-toggle.open span::before{transform:translateY(6px) rotate(45deg);}
+  .nav-toggle.open span::after{transform:translateY(-6px) rotate(-45deg);}
+
+  /* Hero */
+  .hero{padding:96px 0 80px; position:relative; overflow:hidden;}
+  .hero::before{
+    content:""; position:absolute; top:-260px; right:-220px; width:640px; height:640px; border-radius:50%;
+    background:radial-gradient(circle, rgba(219,39,119,0.20) 0%, rgba(219,39,119,0) 70%); pointer-events:none;
+  }
+  .hero::after{
+    content:""; position:absolute; bottom:-260px; left:-220px; width:640px; height:640px; border-radius:50%;
+    background:radial-gradient(circle, rgba(109,40,217,0.18) 0%, rgba(109,40,217,0) 70%); pointer-events:none;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.14em;
+    color:var(--amber); display:flex; align-items:center; gap:10px; margin-bottom:24px;
+  }
+  .eyebrow .bar{width:26px; height:1px; background:var(--amber);}
+  .hero h1{font-size:clamp(2.3rem, 5.6vw, 4.1rem); max-width:18ch; margin-bottom:26px;}
+  .hero p.lead{color:var(--grey); font-size:1.1rem; max-width:60ch; margin-bottom:16px;}
+  .hero p.lead strong{color:var(--cream); font-weight:600;}
+  .hero p.signed{color:var(--grey); font-size:0.95rem; margin-bottom:40px; font-style:italic;}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px; padding:17px 32px; font-weight:700; font-size:1rem;
+    border-radius:6px; transition:transform .25s, box-shadow .25s;
+  }
+  .btn-yellow{background:var(--yellow); color:var(--black); box-shadow:0 0 0 rgba(255,201,60,0);}
+  .btn-yellow:hover{transform:translateY(-3px); box-shadow:0 14px 34px rgba(255,201,60,0.28);}
+  .btn-outline{border:1px solid var(--line); color:var(--cream);}
+  .btn-outline:hover{border-color:var(--amber); color:var(--amber); transform:translateY(-3px);}
+  .hero-actions{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:64px;}
+  .hero-scroll-cue{display:flex; align-items:center; gap:12px; color:var(--grey);}
+  .hero-scroll-cue .mono{font-size:0.72rem;}
+  .hero-scroll-cue .scroll-line{width:1px; height:36px; background:linear-gradient(var(--amber), transparent); animation:scrollPulse 1.8s ease-in-out infinite;}
+  @keyframes scrollPulse{0%,100%{opacity:0.3;} 50%{opacity:1;}}
+
+  section{padding:96px 0;}
+  .section-head{max-width:680px; margin-bottom:56px;}
+  .section-head .eyebrow{margin-bottom:16px;}
+  .section-head h2{font-size:clamp(1.9rem, 3.8vw, 2.6rem); margin-bottom:14px;}
+  .section-head p{color:var(--grey); font-size:1.02rem;}
+
+  /* Solutions */
+  .solutions-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:2px; background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden;}
+  .solution{background:var(--charcoal); padding:36px 30px;}
+  .solution .icon{width:44px; height:44px; border-radius:10px; background:var(--grad); display:flex; align-items:center; justify-content:center; margin-bottom:22px;}
+  .solution .icon svg{width:22px; height:22px; stroke:var(--black);}
+  .solution h3{font-size:1.18rem; margin-bottom:12px;}
+  .solution p{color:var(--grey); font-size:0.93rem;}
+
+  /* Gestion mensuelle */
+  #gestion{background:var(--charcoal);}
+  .gestion-list{display:flex; flex-direction:column;}
+  .gestion-item{display:grid; grid-template-columns:44px 1fr; gap:20px; padding:26px 0; border-bottom:1px solid var(--line); align-items:flex-start;}
+  .gestion-item:first-child{border-top:1px solid var(--line);}
+  .gestion-item .dot{width:10px; height:10px; border-radius:50%; background:var(--grad); margin-top:8px;}
+  .gestion-item h3{font-size:1.1rem; margin-bottom:6px; font-family:'Space Grotesk', sans-serif;}
+  .gestion-item p{color:var(--grey); font-size:0.94rem; max-width:62ch;}
+
+  /* Urgence 2026 */
+  #urgence{position:relative; overflow:hidden;}
+  .urgence-box{
+    background:linear-gradient(135deg, rgba(109,40,217,0.12), rgba(219,39,119,0.12));
+    border:1px solid var(--line); border-radius:14px; padding:52px;
+  }
+  .urgence-box h2{font-size:clamp(1.8rem, 3.6vw, 2.4rem); margin-bottom:20px; max-width:22ch;}
+  .urgence-box p{color:var(--grey); font-size:1.02rem; max-width:70ch; margin-bottom:32px;}
+  .price-tag{
+    display:inline-flex; flex-direction:column; gap:4px; padding:22px 30px; background:var(--black);
+    border:1px solid var(--line); border-radius:10px; margin-bottom:32px;
+  }
+  .price-tag .mono{font-size:0.76rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--amber);}
+  .price-tag .amount{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:1.8rem;}
+  .price-tag .amount span{font-size:1rem; font-weight:500; color:var(--grey);}
+
+  /* Stats strip */
+  #stats{padding:64px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .stats-grid{display:grid; grid-template-columns:repeat(4, 1fr); gap:32px; text-align:center;}
+  .stat{padding:0 12px;}
+  .stat .num{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:clamp(2rem, 4vw, 2.8rem); background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .stat .label{color:var(--grey); font-size:0.86rem; margin-top:8px;}
+
+  /* Comparaison avant / après */
+  #comparaison{background:var(--charcoal);}
+  .compare-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+  .compare-col{border-radius:14px; padding:36px 32px; border:1px solid var(--line);}
+  .compare-col.before{background:rgba(255,255,255,0.02);}
+  .compare-col.after{background:linear-gradient(135deg, rgba(109,40,217,0.14), rgba(219,39,119,0.14)); border-color:rgba(219,39,119,0.3);}
+  .compare-col h3{font-size:1.1rem; margin-bottom:20px; display:flex; align-items:center; gap:10px;}
+  .compare-col ul{list-style:none; display:flex; flex-direction:column; gap:14px;}
+  .compare-col li{display:flex; gap:10px; color:var(--grey); font-size:0.94rem;}
+  .compare-col.after li{color:var(--cream);}
+  .compare-col li .mark{flex-shrink:0; font-weight:700;}
+  .compare-col.before .mark{color:#E3806E;}
+  .compare-col.after .mark{color:var(--amber);}
+
+  /* Étapes */
+  .steps-grid{display:grid; grid-template-columns:repeat(4, 1fr); gap:2px; background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden;}
+  .step{background:var(--black); padding:32px 26px; position:relative;}
+  .step .step-num{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:2.2rem; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; margin-bottom:16px; display:block;}
+  .step h3{font-size:1rem; margin-bottom:10px;}
+  .step p{color:var(--grey); font-size:0.88rem;}
+
+  /* FAQ */
+  #faq{background:var(--charcoal);}
+  .faq-list{max-width:780px;}
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-item:first-child{border-top:1px solid var(--line);}
+  .faq-q{
+    width:100%; background:none; border:none; text-align:left; padding:24px 0;
+    display:flex; justify-content:space-between; align-items:center; gap:20px; cursor:pointer;
+    color:var(--cream); font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:1.02rem;
+  }
+  .faq-q .plus{font-size:1.4rem; color:var(--amber); transition:transform .3s; flex-shrink:0;}
+  .faq-item.open .faq-q .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0; overflow:hidden; transition:max-height .35s ease;}
+  .faq-a p{color:var(--grey); font-size:0.94rem; padding-bottom:24px; max-width:64ch;}
+
+  /* Footer */
+  footer{background:var(--charcoal); padding:90px 0 34px;}
+  .proof-zone{
+    border:1.5px dashed var(--line); border-radius:12px; padding:50px 30px; text-align:center;
+    color:var(--grey); font-size:0.94rem; margin-bottom:56px;
+  }
+  .footer-bottom{border-top:1px solid var(--line); padding-top:26px; color:var(--grey); font-family:'IBM Plex Mono', monospace; font-size:0.78rem; text-align:center; line-height:1.9;}
+
+  /* ===== RESPONSIVE ===== */
+
+  /* Tablette */
+  @media (max-width:860px){
+    .wrap{padding:0 22px;}
+    .stats-grid{grid-template-columns:repeat(2, 1fr); gap:28px;}
+    .compare-grid{grid-template-columns:1fr; gap:20px;}
+    .steps-grid{grid-template-columns:1fr 1fr;}
+    .solutions-grid{grid-template-columns:1fr;}
+    .gestion-item{grid-template-columns:32px 1fr; gap:14px;}
+    .urgence-box{padding:36px 26px;}
+    section{padding:72px 0;}
+  }
+
+  /* Mobile : menu burger + navigation en volet */
+  @media (max-width:760px){
+    .nav{padding:14px 20px;}
+    .nav-toggle{display:flex;}
+    .nav-links{
+      display:flex; flex-direction:column; gap:0; list-style:none;
+      position:fixed; top:65px; left:0; right:0; background:var(--charcoal);
+      border-bottom:1px solid var(--line); padding:8px 22px 18px;
+      max-height:0; overflow:hidden; transition:max-height .3s ease;
+    }
+    .nav-links.open{max-height:320px;}
+    .nav-links li{width:100%;}
+    .nav-links a{display:block; padding:14px 0; border-bottom:1px solid var(--line); font-size:1rem;}
+    .whatsapp-btn{padding:9px 14px; font-size:0.8rem;}
+    .whatsapp-btn .wa-label{display:none;}
+  }
+
+  /* Petits écrans / mobile général */
+  @media (max-width:640px){
+    section{padding:56px 0;}
+    .hero{padding:56px 0 48px;}
+    .hero h1{font-size:clamp(1.9rem, 8vw, 2.6rem); max-width:none;}
+    .hero p.lead{font-size:1rem;}
+    .hero::before, .hero::after{width:380px; height:380px;}
+    .hero-actions{flex-direction:column; align-items:stretch; margin-bottom:44px;}
+    .btn{width:100%; justify-content:center; padding:16px 20px; text-align:center;}
+    .section-head{margin-bottom:36px;}
+    .section-head h2{font-size:clamp(1.5rem, 7vw, 2rem);}
+    .stats-grid{grid-template-columns:1fr 1fr; gap:22px;}
+    .stat .num{font-size:1.9rem;}
+    .steps-grid{grid-template-columns:1fr;}
+    .solution{padding:28px 22px;}
+    .gestion-item{grid-template-columns:1fr; gap:8px;}
+    .gestion-item .dot{display:none;}
+    .urgence-box{padding:28px 18px;}
+    .urgence-box h2{max-width:none;}
+    .price-tag{width:100%; padding:18px 20px;}
+    .price-tag .amount{font-size:1.5rem;}
+    #urgence .btn{width:100%;}
+    .compare-col{padding:28px 22px;}
+    .faq-q{font-size:0.96rem; padding:20px 0;}
+    .footer-bottom{font-size:0.72rem; line-height:1.8;}
+  }
+
+  /* Très petits écrans */
+  @media (max-width:380px){
+    .wrap{padding:0 16px;}
+    .brand{font-size:1rem;}
+    .brand svg{width:30px; height:30px;}
+    .hero h1{font-size:1.7rem;}
+    .price-tag .amount{font-size:1.3rem;}
+  }
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Aller au contenu</a>
+
+<header>
+  <nav class="nav wrap">
+    <a href="#" class="brand">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="navGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#6D28D9"/>
+            <stop offset="55%" stop-color="#DB2777"/>
+            <stop offset="100%" stop-color="#F59E0B"/>
+          </linearGradient>
+        </defs>
+        <polygon points="100,6 176,50 176,150 100,194 24,150 24,50" fill="#0B0B0E" stroke="url(#navGrad)" stroke-width="4"/>
+        <path d="M56 132 L82 108 L108 132" fill="none" stroke="url(#navGrad)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+        <path d="M62 112 L88 84 L114 112" fill="none" stroke="url(#navGrad)" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.78"/>
+        <path d="M68 92 L94 60 L120 92" fill="none" stroke="url(#navGrad)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="94" cy="60" r="14" fill="#F5F3EC"/>
+        <circle cx="94" cy="60" r="6" fill="#0B0B0E"/>
+      </svg>
+      GDV Studio
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#accueil">Accueil</a></li>
+      <li><a href="#solutions">Nos Solutions</a></li>
+      <li><a href="#urgence">Pourquoi 2026 ?</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="https://wa.me/221775413139" target="_blank" rel="noopener" class="whatsapp-btn">
+      <svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true"><path fill="#0B0B0E" d="M16.004 3C9.376 3 4 8.373 4 15c0 2.31.638 4.474 1.75 6.32L4 29l7.86-1.706A11.94 11.94 0 0 0 16.004 27C22.63 27 28 21.627 28 15S22.63 3 16.004 3Zm6.98 16.897c-.297.836-1.47 1.53-2.41 1.73-.64.135-1.475.243-4.287-.92-3.598-1.49-5.914-5.14-6.096-5.377-.174-.237-1.462-1.946-1.462-3.712s.912-2.634 1.235-2.995c.297-.332.647-.415.863-.415.216 0 .432.002.62.011.199.01.466-.075.729.556.297.71 1.008 2.475 1.096 2.656.088.181.147.394.03.632-.117.238-.176.386-.35.594-.176.207-.37.463-.529.622-.176.176-.36.367-.155.72.206.353.914 1.51 1.964 2.446 1.35 1.204 2.489 1.577 2.842 1.753.353.176.559.147.766-.09.206-.237.882-1.03 1.117-1.384.235-.353.47-.294.793-.176.324.118 2.058.97 2.41 1.147.353.176.588.264.676.412.088.147.088.85-.209 1.686Z"/></svg>
+      <span class="wa-label">Discuter sur WhatsApp</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span>
+    </button>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="accueil">
+    <div class="wrap">
+      <div class="eyebrow"><span class="bar"></span>GDV Studio — Dakar</div>
+      <h1>En 2026, votre commerce reste-t-il <span class="grad-text">invisible en ligne</span> ?</h1>
+      <p class="lead">Dépendre uniquement du présentiel à Dakar est le plus grand risque pour votre entreprise. Logiquement, exploiter la puissance des vidéos virales et d'un site web moderne est la clé pour propulser vos revenus jusqu'à <strong>80 %</strong>.</p>
+      <p class="signed">Confiez dès aujourd'hui votre croissance à des experts du digital, ancrés à Dakar.</p>
+      <div class="hero-actions">
+        <a href="https://wa.me/221775413139" target="_blank" rel="noopener" class="btn btn-yellow">
+          <svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true"><path fill="#0B0B0E" d="M16.004 3C9.376 3 4 8.373 4 15c0 2.31.638 4.474 1.75 6.32L4 29l7.86-1.706A11.94 11.94 0 0 0 16.004 27C22.63 27 28 21.627 28 15S22.63 3 16.004 3Zm6.98 16.897c-.297.836-1.47 1.53-2.41 1.73-.64.135-1.475.243-4.287-.92-3.598-1.49-5.914-5.14-6.096-5.377-.174-.237-1.462-1.946-1.462-3.712s.912-2.634 1.235-2.995c.297-.332.647-.415.863-.415.216 0 .432.002.62.011.199.01.466-.075.729.556.297.71 1.008 2.475 1.096 2.656.088.181.147.394.03.632-.117.238-.176.386-.35.594-.176.207-.37.463-.529.622-.176.176-.36.367-.155.72.206.353.914 1.51 1.964 2.446 1.35 1.204 2.489 1.577 2.842 1.753.353.176.559.147.766-.09.206-.237.882-1.03 1.117-1.384.235-.353.47-.294.793-.176.324.118 2.058.97 2.41 1.147.353.176.588.264.676.412.088.147.088.85-.209 1.686Z"/></svg>
+          REJOINDRE LE MOUVEMENT (Discuter sur WhatsApp)
+        </a>
+        <a href="#solutions" class="btn btn-outline">Découvrir nos solutions</a>
+      </div>
+
+      <div class="hero-scroll-cue">
+        <span class="mono">DÉFILER</span>
+        <span class="scroll-line"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHIFFRES -->
+  <section id="stats">
+    <div class="wrap">
+      <div class="stats-grid">
+        <div class="stat"><div class="num">+80%</div><div class="label">de revenus potentiels avec une stratégie digitale active</div></div>
+        <div class="stat"><div class="num">3</div><div class="label">plateformes gérées de A à Z : TikTok, Instagram, YouTube</div></div>
+        <div class="stat"><div class="num">24/7</div><div class="label">votre boutique reste ouverte, même la nuit</div></div>
+        <div class="stat"><div class="num">1</div><div class="label">seul interlocuteur pour tout votre digital</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTIONS -->
+  <section id="solutions">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow"><span class="bar"></span>Nos Solutions</div>
+        <h2>Des solutions clés en main</h2>
+        <p>Tout ce qu'il faut pour rendre votre commerce visible, crédible et vendeur en ligne.</p>
+      </div>
+      <div class="solutions-grid">
+        <div class="solution">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3z"/><path d="M3 9h18M9 21V9"/></svg></div>
+          <h3>Sites E-Commerce & Commande Directe</h3>
+          <p>Vos clients commandent directement sur votre propre plateforme, sans aucun intermédiaire. Vous renforcez instantanément votre posture de professionnel et décuplez la crédibilité de votre marque.</p>
+        </div>
+        <div class="solution">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/></svg></div>
+          <h3>Le Trio Réseaux Sociaux</h3>
+          <p>TikTok, Instagram, YouTube — zéro stress, nous gérons tout de A à Z. Stratégie, scripts, tournage professionnel à Dakar (matériel Canon 77D) et montage rythmé adapté aux algorithmes pour exploser vos vues.</p>
+        </div>
+        <div class="solution">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg></div>
+          <h3>Croissance des Revenus Garantie</h3>
+          <p>La régularité paie toujours. Après un démarrage progressif, l'amélioration continue de votre visibilité génère une augmentation constante de vos ventes et un flux régulier de nouveaux clients.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARAISON AVANT / APRÈS -->
+  <section id="comparaison">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow"><span class="bar"></span>Le déclic</div>
+        <h2>Avant / après GDV Studio</h2>
+        <p>La différence entre un commerce qui subit le marché et un commerce qui le devance.</p>
+      </div>
+      <div class="compare-grid">
+        <div class="compare-col before">
+          <h3>😐 Sans stratégie digitale</h3>
+          <ul>
+            <li><span class="mark">–</span> Visibilité limitée au bouche-à-oreille et au quartier</li>
+            <li><span class="mark">–</span> Aucune vente en dehors des horaires d'ouverture</li>
+            <li><span class="mark">–</span> Contenu irrégulier, publié sans stratégie</li>
+            <li><span class="mark">–</span> Dépendance totale au passage en boutique</li>
+            <li><span class="mark">–</span> Concurrents plus visibles qui captent vos clients</li>
+          </ul>
+        </div>
+        <div class="compare-col after">
+          <h3>🚀 Avec GDV Studio</h3>
+          <ul>
+            <li><span class="mark">✓</span> Un site web actif qui reçoit des commandes en continu</li>
+            <li><span class="mark">✓</span> Des vidéos pensées pour être vues et partagées</li>
+            <li><span class="mark">✓</span> Une présence régulière, sans effort de votre part</li>
+            <li><span class="mark">✓</span> Une image de marque professionnelle et crédible</li>
+            <li><span class="mark">✓</span> Une croissance mesurable, mois après mois</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÉTAPES -->
+  <section id="etapes">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow"><span class="bar"></span>Notre méthode</div>
+        <h2>Comment ça se passe, concrètement</h2>
+        <p>Un parcours simple, du premier échange à votre croissance mensuelle.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step">
+          <span class="step-num">01</span>
+          <h3>On échange sur WhatsApp</h3>
+          <p>Vous nous présentez votre commerce, vos objectifs et vos contraintes.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">02</span>
+          <h3>On construit votre stratégie</h3>
+          <p>Site, réseaux sociaux, contenu vidéo — un plan adapté à votre budget et votre marché.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">03</span>
+          <h3>On tourne et on déploie</h3>
+          <p>Tournage à Dakar (Canon 77D), montage et mise en ligne de votre site.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">04</span>
+          <h3>On gère, chaque mois</h3>
+          <p>Contenus renouvelés, site maintenu, commandes suivies — vous, vous vendez.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GESTION MENSUELLE -->
+  <section id="gestion">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow"><span class="bar"></span>Accompagnement</div>
+        <h2>Gestion & accompagnement mensuel</h2>
+      </div>
+      <div class="gestion-list">
+        <div class="gestion-item">
+          <span class="dot"></span>
+          <div><h3>Abonnement mensuel sans souci</h3><p>Chaque mois, nous renouvelons l'intégralité de vos contenus vidéo et mettons à jour votre site web pour maintenir une dynamique de vente active.</p></div>
+        </div>
+        <div class="gestion-item">
+          <span class="dot"></span>
+          <div><h3>Gestion complète du quotidien</h3><p>Nous prenons en charge la maintenance technique de votre site internet ainsi que le suivi des commandes reçues en ligne pour vous libérer un temps précieux.</p></div>
+        </div>
+        <div class="gestion-item">
+          <span class="dot"></span>
+          <div><h3>Conseils stratégiques continus</h3><p>Au-delà de la technique, nous vous accompagnons dans le développement global de votre commerce à Dakar en vous proposant des solutions concrètes pour optimiser vos livraisons.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- URGENCE 2026 -->
+  <section id="urgence">
+    <div class="wrap">
+      <div class="urgence-box">
+        <div class="eyebrow"><span class="bar"></span>Pourquoi 2026 ?</div>
+        <h2>Pourquoi votre commerce stagne-t-il à Dakar ?</h2>
+        <p>Les habitudes d'achat ont radicalement changé. Le commerçant qui compte uniquement sur le bouche-à-oreille est condamné à être devancé par la concurrence. En 2026, le digital n'est plus une option : c'est un avantage extraordinaire pour booster vos bénéfices.</p>
+        <div class="price-tag">
+          <span class="mono">Tarif d'entrée</span>
+          <span class="amount">200 000 FCFA <span>/ mois</span></span>
+        </div>
+        <div>
+          <a href="https://wa.me/221775413139" target="_blank" rel="noopener" class="btn btn-outline">
+            <svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M16.004 3C9.376 3 4 8.373 4 15c0 2.31.638 4.474 1.75 6.32L4 29l7.86-1.706A11.94 11.94 0 0 0 16.004 27C22.63 27 28 21.627 28 15S22.63 3 16.004 3Zm6.98 16.897c-.297.836-1.47 1.53-2.41 1.73-.64.135-1.475.243-4.287-.92-3.598-1.49-5.914-5.14-6.096-5.377-.174-.237-1.462-1.946-1.462-3.712s.912-2.634 1.235-2.995c.297-.332.647-.415.863-.415.216 0 .432.002.62.011.199.01.466-.075.729.556.297.71 1.008 2.475 1.096 2.656.088.181.147.394.03.632-.117.238-.176.386-.35.594-.176.207-.37.463-.529.622-.176.176-.36.367-.155.72.206.353.914 1.51 1.964 2.446 1.35 1.204 2.489 1.577 2.842 1.753.353.176.559.147.766-.09.206-.237.882-1.03 1.117-1.384.235-.353.47-.294.793-.176.324.118 2.058.97 2.41 1.147.353.176.588.264.676.412.088.147.088.85-.209 1.686Z"/></svg>
+            DEMANDER UN DEVIS GRATUIT (Sur WhatsApp)
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow"><span class="bar"></span>Questions fréquentes</div>
+        <h2>Tout ce que vous vous demandez</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q">Combien de temps avant de voir des résultats ? <span class="plus">+</span></button>
+          <div class="faq-a"><p>La régularité paie toujours : après un démarrage progressif, l'amélioration continue de votre visibilité génère une augmentation constante de vos ventes et un flux régulier de nouveaux clients.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Est-ce que je dois filmer moi-même mes vidéos ? <span class="plus">+</span></button>
+          <div class="faq-a"><p>Non — le tournage professionnel à Dakar est pris en charge avec du matériel Canon 77D, du script au montage rythmé adapté aux algorithmes.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Que couvre exactement l'abonnement mensuel ? <span class="plus">+</span></button>
+          <div class="faq-a"><p>Le renouvellement de vos contenus vidéo, la mise à jour de votre site, la maintenance technique, le suivi des commandes en ligne et un accompagnement stratégique continu.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Le site me permet-il de vendre directement ? <span class="plus">+</span></button>
+          <div class="faq-a"><p>Oui — vos clients commandent directement sur votre propre plateforme, sans aucun intermédiaire, ce qui renforce votre posture de professionnel.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="wrap">
+      <div class="footer-bottom">
+        © <span id="year"></span> GDV STUDIO. Tous droits réservés.<br>
+        Stratégie, production vidéo, gestion mensuelle et déploiement — Dakar, Sénégal.
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', ()=>{
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.classList.toggle('open', isOpen);
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(link=>{
+    link.addEventListener('click', ()=>{
+      navLinks.classList.remove('open');
+      navToggle.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', ()=>{
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(other=>{
+        if(other !== item){ other.classList.remove('open'); other.querySelector('.faq-a').style.maxHeight = null; }
+      });
+      if(isOpen){ item.classList.remove('open'); a.style.maxHeight = null; }
+      else{ item.classList.add('open'); a.style.maxHeight = a.scrollHeight + 'px'; }
+    });
+  });
+</script>
+</body>
+</html>
